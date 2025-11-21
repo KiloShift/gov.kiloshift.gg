@@ -1,0 +1,250 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    @apply scroll-smooth;
+  }
+
+  body {
+    @apply bg-kiloshift-darker text-kiloshift-gray-300 antialiased;
+    background-image: radial-gradient(
+        ellipse at top left,
+        rgba(0, 255, 255, 0.05) 0%,
+        transparent 50%
+      ),
+      radial-gradient(
+        ellipse at bottom right,
+        rgba(105, 162, 241, 0.05) 0%,
+        transparent 50%
+      );
+  }
+}
+
+@layer components {
+  .glass-card {
+    @apply bg-kiloshift-gray-900/40 backdrop-blur-md border border-kiloshift-gray-800/50 rounded-2xl min-h-[44px];
+  }
+
+  .text-gradient {
+    @apply bg-gradient-to-r from-kiloshift-cyan via-kiloshift-blue to-kiloshift-cyan bg-clip-text text-transparent;
+  }
+
+  .btn-primary {
+    @apply px-5 py-2.5 bg-kiloshift-cyan text-black font-semibold font-mono rounded-xl 
+           hover:shadow-lg hover:shadow-kiloshift-cyan/25 transition-all duration-200 transform hover:scale-105
+           min-h-[44px] touch-manipulation;
+  }
+
+  .btn-secondary {
+    @apply px-5 py-2.5 bg-kiloshift-gray-800/80 backdrop-blur text-kiloshift-gray-300 font-medium rounded-xl
+           hover:bg-kiloshift-gray-700 hover:text-white transition-all duration-200 border border-kiloshift-gray-700
+           min-h-[44px] touch-manipulation;
+  }
+
+  .stat-card {
+    @apply p-4 rounded-xl backdrop-blur-sm border transition-all duration-200;
+  }
+
+  .input-dark {
+    @apply w-full px-4 py-2.5 bg-kiloshift-gray-900/50 border border-kiloshift-gray-800 rounded-xl
+           text-white placeholder-kiloshift-gray-500 focus:outline-none focus:ring-1 
+           focus:ring-kiloshift-cyan/50 focus:border-kiloshift-cyan/50 transition-all duration-200
+           min-h-[44px];
+  }
+}
+
+@layer utilities {
+  .touch-manipulation {
+    touch-action: manipulation;
+  }
+
+  .min-touch-target {
+    min-height: 44px;
+    min-width: 44px;
+  }
+}
+
+/* Mobile-specific optimizations */
+@media (max-width: 640px) {
+  .glass-card {
+    @apply p-3;
+  }
+
+  .btn-primary {
+    @apply text-sm;
+  }
+
+  .input-dark {
+    @apply text-base;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-kiloshift-gray-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-kiloshift-gray-700 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-kiloshift-gray-600;
+}
+
+/* Fix chart hover backgrounds */
+.recharts-surface {
+  background: transparent !important;
+}
+
+.recharts-legend-wrapper {
+  color: #cdd1db !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+.recharts-default-legend .recharts-legend-item {
+  color: #cdd1db !important;
+}
+
+.recharts-tooltip-wrapper {
+  background: transparent !important;
+}
+
+.recharts-active-shape {
+  filter: brightness(1.1) !important;
+}
+
+/* Fix bar chart hover states */
+.recharts-bar-rectangle:hover {
+  fill-opacity: 1 !important;
+}
+
+.recharts-active-bar {
+  filter: none !important;
+}
+
+/* Remove all bar chart hover backgrounds */
+.recharts-bar-rectangle {
+  transition: none !important;
+}
+
+.recharts-bar:hover .recharts-bar-rectangle {
+  fill-opacity: 1 !important;
+  filter: none !important;
+}
+
+.recharts-responsive-container .recharts-bar-rectangle:hover {
+  opacity: 1 !important;
+  fill-opacity: 1 !important;
+}
+
+/* Override any default recharts hover styling */
+.recharts-bar-rectangle:hover,
+.recharts-bar-rectangle:active,
+.recharts-bar-rectangle:focus {
+  fill-opacity: 1 !important;
+  opacity: 1 !important;
+  filter: none !important;
+  background: none !important;
+  background-color: transparent !important;
+}
+
+/* Fix tooltip content styling */
+.recharts-tooltip-wrapper .recharts-default-tooltip {
+  background-color: #0a0b0d !important;
+  border: 1px solid #2a2b30 !important;
+  border-radius: 8px !important;
+  color: #9ca0aa !important;
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+.recharts-tooltip-item {
+  color: #cdd1db !important;
+}
+
+.recharts-tooltip-label {
+  color: #cdd1db !important;
+}
+
+/* Remove default hover backgrounds */
+.recharts-cartesian-grid-horizontal line,
+.recharts-cartesian-grid-vertical line {
+  stroke: #2a2b30 !important;
+}
+
+.wallet-adapter-button-trigger {
+  height: auto !important;
+  @apply !bg-kiloshift-cyan !text-kiloshift-dark hover:!shadow-lg !font-mono !font-semibold !rounded-xl !transition-all !duration-200 hover:!scale-105;
+}
+
+/* Wallet adapter modal and dropdown styling */
+.wallet-adapter-modal {
+  font-family: "JetBrains Mono", monospace !important;
+  @apply !bg-kiloshift-gray-900/95 !backdrop-blur-md !rounded-2xl !shadow-2xl;
+}
+
+.wallet-adapter-modal-wrapper {
+  font-family: "JetBrains Mono", monospace !important;
+  @apply !bg-kiloshift-darker/60 !backdrop-blur-sm;
+  border: 1px solid rgba(26, 27, 31, 0.8) !important;
+}
+
+.wallet-adapter-modal-button-close {
+  font-family: "JetBrains Mono", monospace !important;
+  @apply !text-kiloshift-gray-400 hover:!text-white !transition-colors;
+}
+
+.wallet-adapter-modal-title {
+  font-family: "JetBrains Mono", monospace !important;
+  @apply !text-white !font-semibold !uppercase !tracking-wider;
+}
+
+.wallet-adapter-modal-list {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+.wallet-adapter-modal-list-more {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+.wallet-adapter-button {
+  font-family: "JetBrains Mono", monospace !important;
+}
+
+/* Wallet dropdown styling */
+.wallet-adapter-dropdown {
+  font-family: "JetBrains Mono", monospace !important;
+  @apply !bg-kiloshift-gray-900 !rounded-xl !shadow-lg !backdrop-blur-md;
+}
+
+.wallet-adapter-dropdown-list {
+  font-family: "JetBrains Mono", monospace !important;
+  @apply !bg-transparent !p-2;
+  border: 1px solid rgba(26, 27, 31, 0.8) !important;
+}
+
+.wallet-adapter-dropdown-list-item {
+  font-family: "JetBrains Mono", monospace !important;
+  @apply !bg-transparent !text-kiloshift-gray-300 !rounded-lg !px-3 !py-2 !text-sm !font-medium !uppercase !tracking-wider;
+  transition: all 0.2s ease !important;
+}
+
+.wallet-adapter-dropdown-list-item:hover {
+  @apply !bg-kiloshift-gray-800 !text-white;
+}
+
+.wallet-adapter-dropdown-list-item:not(:last-child) {
+  @apply !mb-1;
+}
+
+/* Hide copy address option */
+.wallet-adapter-dropdown-list-item:first-child {
+  display: none !important;
+}
